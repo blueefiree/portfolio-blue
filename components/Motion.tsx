@@ -80,7 +80,7 @@ export default function Motion() {
       gsap.utils.toArray<HTMLElement>(".curtain").forEach((el) => {
         gsap.fromTo(el,
           { clipPath: "inset(0% 100% 0% 0%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", duration: 1.15, ease: "power4.inOut",
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: "power4.out",
             scrollTrigger: { trigger: el, start: "top 84%" } });
         const img = el.querySelector("img");
         if (img) gsap.fromTo(img, { yPercent: -2.5 * amp }, {
@@ -109,12 +109,8 @@ export default function Motion() {
         scrollTrigger: { trigger: ".hinggo-row", start: "top 90%" },
       });
 
-      /* Jam besar: angka jatuh masuk seperti menit berganti */
+      /* Jam besar: digitnya odometer 23:59 ke 00:01 di OdometerClock, di sini hanya geser halus */
       if (document.querySelector(".big-clock")) {
-        gsap.from(".clock-digit", {
-          yPercent: -72, opacity: 0, duration: 0.85, stagger: 0.13, ease: "bounce.out",
-          scrollTrigger: { trigger: ".big-clock", start: "top 82%" },
-        });
         gsap.fromTo(".big-clock", { xPercent: 3 * amp }, {
           xPercent: 0, ease: "none",
           scrollTrigger: { trigger: ".big-clock", start: "top bottom", end: "top 40%", scrub: 0.6 },
