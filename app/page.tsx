@@ -1,7 +1,9 @@
-import Image from "next/image";
 import ClockToggle from "@/components/ClockToggle";
 import ReactivePortrait from "@/components/ReactivePortrait";
 import LatteArt from "@/components/LatteArt";
+import ProjectList from "@/components/ProjectList";
+import CertStack from "@/components/CertStack";
+import Staircase from "@/components/Staircase";
 import { contactLinks } from "@/data/site";
 
 const wrap = "mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-12";
@@ -15,6 +17,7 @@ export default function Home() {
         </a>
         <nav aria-label="Utama" className="flex items-center gap-5 text-[13.5px] font-semibold sm:gap-8 sm:text-sm">
           <a className="nav-link hidden min-h-11 items-center sm:inline-flex" href="#karya">Karya</a>
+          <a className="nav-link hidden min-h-11 items-center sm:inline-flex" href="#penghargaan">Penghargaan</a>
           <a className="nav-link hidden min-h-11 items-center sm:inline-flex" href="#tentang">Tentang</a>
           <a className="nav-link inline-flex min-h-11 items-center" href="#kontak">Kontak</a>
           <ClockToggle />
@@ -43,7 +46,7 @@ export default function Home() {
               terus terang bagian mana yang belum beres.
             </p>
             <p className="hero-rest mt-6 flex flex-wrap gap-x-7 gap-y-2 text-sm font-bold">
-              <a className="nav-link inline-flex min-h-11 items-center text-accent underline decoration-2 underline-offset-4" href="#karya">Lihat karyaku</a>
+              <a className="cta-main nav-link inline-flex min-h-11 items-center text-accent underline decoration-2 underline-offset-4" href="#karya">Lihat karyaku</a>
               <a className="nav-link inline-flex min-h-11 items-center underline decoration-2 underline-offset-4" href="#cara-kerja">Cara aku bekerja</a>
             </p>
             <div className="hero-rest mt-10 flex items-center gap-5">
@@ -84,145 +87,19 @@ export default function Home() {
           </p>
         </div>
 
-        {/* MindSpace, yang paling besar */}
-        <article className="mt-14">
-          <div className="grid items-start gap-8 lg:grid-cols-[1fr_290px] lg:gap-14">
-            <div>
-              <figure>
-                <div className="curtain work-img border border-soft">
-                <Image
-                  src="/images/mindspace-landing.png"
-                  alt="Halaman depan MindSpace, dengan judul Find Your Rhythm, Not Just Your Deadline dan contoh ritme hari ini"
-                  width={1422}
-                  height={575}
-                  sizes="(max-width: 1024px) 100vw, 820px"
-                  className="parallax-img h-auto w-full"
-                />
-                </div>
-                <figcaption className="mt-2.5 text-xs text-muted">
-                  Tangkapan layar asli halaman depan MindSpace.
-                </figcaption>
-              </figure>
-            </div>
-            <aside className="shift-note bg-paper p-5 font-mono text-[12.5px] leading-[1.9] text-ink shadow-[10px_12px_0_var(--soft-line)] lg:mt-16">
-              <p className="font-medium">CATATAN SHIFT</p>
-              <p className="mt-3 border-t border-dashed border-soft pt-3">
-                <span className="note-line">Cek web menjelang tenggat</span>
-                <span className="note-line">Pisahkan bug yang terbukti dari yang baru dugaan</span>
-                <span className="note-line">Tulis daftar perbaikan yang bisa langsung dikerjakan</span>
-                <span className="note-line">Susun demo dari alur yang memang sudah jalan</span>
-              </p>
-              <p className="note-line mt-3 border-t border-dashed border-soft pt-3 text-accent">
-                Video final selesai<br />17 Desember 2026
-              </p>
-            </aside>
-          </div>
+        <ProjectList />
+      </section>
 
-          <div className="mt-10 grid gap-8 md:grid-cols-[1fr_1.15fr] md:gap-16">
-            <div>
-              <h3 className="sec-title display text-4xl sm:text-6xl">MindSpace</h3>
-              <p className="mt-4 text-sm font-bold text-accent">
-                Ketua tim, QA dan QC, video demo
-              </p>
-              <p className="mt-1.5 text-sm text-muted">
-                Web lomba tim Duta Sawit, bersama Farhan dan Nobel.<br />
-                TECHCOMFEST, masih berlangsung. Hasilnya belum diketahui.
-              </p>
-            </div>
-            <div className="space-y-4 text-[16px] leading-[1.7]">
-              <p>
-                Aplikasi produktivitas untuk mahasiswa. Dirancang supaya
-                rencana belajar menyesuaikan kondisi hari itu, bukan memaksa
-                jadwal yang sama setiap hari.
-              </p>
-              <p>
-                Aku ketua Duta Sawit sekaligus QA dan QC. Bagianku memeriksa
-                build Farhan dan menulis
-                daftar perbaikan dengan bukti per poin, dipisahkan antara yang
-                sudah terverifikasi dan yang belum sempat diuji lagi. Video
-                demonya aku siapkan sampai selesai pada 17 Desember 2026.
-                Webnya dibangun Farhan, desainnya dikerjakan Nobel.
-              </p>
-            </div>
-          </div>
-
-          <figure className="mt-12 md:ml-[12%]">
-            <div className="curtain work-img border border-soft">
-              <Image
-                src="/images/mindspace-focus.png"
-                alt="Halaman Focus and Recovery MindSpace dengan timer fokus dua puluh lima menit"
-                width={2160}
-                height={1120}
-                sizes="(max-width: 768px) 100vw, 900px"
-                className="parallax-img h-auto w-full"
-              />
-            </div>
-            <figcaption className="mt-2.5 text-xs text-muted">
-              Focus and Recovery, ditangkap dari web aslinya. Ringkasannya
-              masih nol sesi.
-            </figcaption>
-          </figure>
-        </article>
-
-        {/* Hinggo dan 00:01, sengaja tidak seragam */}
-        <div className="mt-28 grid gap-16 border-t border-soft pt-14 md:grid-cols-[.82fr_1.18fr] md:gap-16">
-          <article className="hinggo">
-            <h3 className="sec-title display text-4xl sm:text-5xl">Hinggo</h3>
-            <p className="mt-4 text-sm font-bold text-accent">Arah produk dan pengembangan web</p>
-            <p className="mt-5 text-[16px] leading-[1.7]">
-              Marketplace konsinyasi untuk komponen dan periferal komputer
-              bekas, masih dalam pengerjaan. Alur yang dirancang, barang
-              dititipkan, diuji dulu, baru dijual, dengan garansi tujuh hari
-              supaya pembeli tidak membeli kucing dalam karung.
-            </p>
-            <p className="mt-4 text-[16px] leading-[1.7]">
-              Di PRD, alur status barangnya ditulis rinci. Desainnya
-              mengikuti Figma, logikanya mengikuti PRD. Proyek ini masih
-              dikerjakan. Belum live, belum ada penggunanya.
-            </p>
-            <p className="hinggo-flow mt-7 font-mono text-[12.5px] leading-[2]">
-              dititipkan <span className="text-accent">→</span> diuji <span className="text-accent">→</span> tayang <span className="text-accent">→</span> ditahan pembeli <span className="text-accent">→</span> terjual atau kembali
-            </p>
-            <dl className="mt-7 space-y-0 font-mono text-[12.5px]">
-              {[
-                ["Kategori awal", "RAM, SSD, GPU"],
-                ["Garansi", "7 hari"],
-                ["Barang", "diuji sebelum dijual"],
-                ["Status", "masih dikerjakan"],
-              ].map(([k, v]) => (
-                <div key={k} className="hinggo-row flex justify-between gap-6 border-t border-soft py-2.5">
-                  <dt className="text-muted">{k}</dt>
-                  <dd className="text-right font-medium">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </article>
-
-          <article className="md:pt-8">
-            <h3 className="big-clock display text-[clamp(5rem,14vw,11rem)] leading-[.82]">
-              <span className="clock-digit">0</span><span className="clock-digit">0</span><span className="clock-colon text-accent">:</span><span className="clock-digit">0</span><span className="clock-digit">1</span>
-            </h3>
-            <p className="mt-6 text-sm font-bold text-accent">
-              Pemimpin tim, QA dan QC, demo
-            </p>
-            <p className="mt-1.5 text-sm text-muted">
-              Web lomba tim 23:59 Devs, bersama Naila Ayu Parapat dan
-              Muhammad Nabil Cahya Firdaus.<br />
-              Semifinalist STACK 2026.
-            </p>
-            <div className="mt-6 max-w-[560px] space-y-4 text-[16px] leading-[1.7]">
-              <p>
-                00:01 adalah nama webnya, platform untuk menemukan arah
-                karier lewat simulasi kerja. 23:59 Devs adalah nama timnya.
-              </p>
-              <p>
-                Kami sampai semifinal STACK 2026, belum masuk final. Di
-                proyek ini aku memimpin tim bertiga, membagi pekerjaan,
-                memeriksa hasilnya, dan menyiapkan demonya.
-              </p>
-            </div>
-          </article>
+      {/* Penghargaan dan sertifikat */}
+      <section id="penghargaan" className={`${wrap} pt-24 sm:pt-32`}>
+        <div className="flex flex-wrap items-baseline justify-between gap-3 border-t-[3px] border-line pt-5">
+          <h2 className="sec-title display text-5xl sm:text-7xl">Penghargaan</h2>
+          <p className="max-w-[300px] text-sm leading-relaxed text-muted">
+            Sertifikat aslinya. Klik gambarnya kalau mau lihat ukuran penuh.
+          </p>
         </div>
+
+        <CertStack />
       </section>
 
       {/* Cara kerja */}
@@ -284,7 +161,15 @@ export default function Home() {
 
       {/* Kontak */}
       <footer id="kontak" className="mt-24 sm:mt-32" style={{ background: "var(--footer-bg)", color: "var(--footer-ink)" }}>
-        <div className={`${wrap} py-16 sm:py-20`}>
+        <Staircase side="top" />
+        <div className={`${wrap} py-14 sm:py-20`}>
+          <p className="mb-8 flex flex-wrap items-center justify-between gap-3 font-mono text-[12px] font-semibold uppercase tracking-[0.18em]">
+            <span>Last order · Pesanan terakhir</span>
+            <span className="tabular-nums">
+              <span className="shift-light">23:59 · shift barista</span>
+              <span className="shift-dark">00:01 · shift QA</span>
+            </span>
+          </p>
           <h2 className="display text-[clamp(2.6rem,8vw,6.5rem)]">
             <span className="line-mask"><span className="footer-line">Mau ngobrol soal</span></span>
             <span className="line-mask"><span className="footer-line">produk, atau kopi?</span></span>
@@ -303,7 +188,21 @@ export default function Home() {
               Helmi Ismono, Blue<br />Semarang, Central Java, Indonesia
             </p>
           </div>
+          <div className="mt-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-current/25 pt-4 font-mono text-[12.5px]">
+            <nav aria-label="Indeks footer" className="flex flex-wrap gap-x-6">
+              <a className="nav-link inline-flex min-h-11 items-center" href="#karya">Proyek</a>
+              <a className="nav-link inline-flex min-h-11 items-center" href="#penghargaan">Penghargaan</a>
+              {contactLinks.map((l) => (
+                <a key={l.label} className="nav-link inline-flex min-h-11 items-center" href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
+              ))}
+            </nav>
+            <p className="flex flex-wrap items-center gap-x-6">
+              <span className="tabular-nums">© 2026 Helmi Ismono</span>
+              <a className="nav-link inline-flex min-h-11 items-center" href="#atas">Kembali ke atas ↑</a>
+            </p>
+          </div>
         </div>
+        <Staircase side="bottom" />
       </footer>
     </>
   );
