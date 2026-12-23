@@ -500,7 +500,7 @@ footer#kontak { position: relative; overflow: hidden; }
 .latte-stack {
   position: relative;
   width: min(520px, 88vw);
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   margin-inline: auto;
 }
 .latte-card {
@@ -524,7 +524,7 @@ footer#kontak { position: relative; overflow: hidden; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 42%;
+  object-position: 50% 50%;
 }
 .latte-controls {
   display: flex;
