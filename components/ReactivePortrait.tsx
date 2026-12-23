@@ -18,6 +18,7 @@ export default function ReactivePortrait() {
   const [shift, setShift] = useState({ x: 0, y: 0 });
   const [dir, setDir] = useState<Dir>("center");
   const [blink, setBlink] = useState(false);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, x: 0, y: 0 });
 
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)").matches;
@@ -75,9 +76,32 @@ export default function ReactivePortrait() {
     );
   }
   if (site.photo) {
+    // Tilt 3D mengikuti kursor di atas foto: wadah miring halus,
+    // gambar bergeser berlawanan arah untuk rasa kedalaman.
+    // Hanya pointer fine dan tanpa reduced motion, dicek saat gerak.
+    const onTilt = (e: React.PointerEvent<HTMLDivElement>) => {
+      if (!window.matchMedia("(pointer: fine)").matches) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      setTilt({ rx: -py * 9, ry: px * 11, x: -px * 14, y: -py * 11 });
+    };
+    const offTilt = () => setTilt({ rx: 0, ry: 0, x: 0, y: 0 });
     return (
-      <div ref={ref} className="relative aspect-[3/4] overflow-hidden" style={{ background: "var(--bg)" }}>
-        <Image src={site.photo} alt="Helmi Ismono sebagai patung marmer gelap retak gaya mitologi Yunani, mata tertutup kain dan karangan laurel emas" fill sizes="(max-width: 768px) 70vw, 320px" className="hero-statue object-cover" style={{ objectPosition: "50% 50%" }} priority />
+      <div
+        ref={ref}
+        className="hero-tilt relative aspect-[5/4] overflow-hidden"
+        style={{ background: "var(--bg)" }}
+        onPointerMove={onTilt}
+        onPointerLeave={offTilt}
+      >
+        <div
+          className="hero-tilt-inner absolute inset-0"
+          style={{ transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)` }}
+        >
+          <Image src={site.photo} alt="Helmi Ismono sebagai patung marmer gelap retak gaya mitologi Yunani, mata tertutup kain dan karangan laurel emas" fill sizes="(max-width: 768px) 92vw, 400px" className="hero-statue object-cover" style={{ objectPosition: "50% 50%", transform: `scale(1.07) translate(${tilt.x}px, ${tilt.y}px)` }} priority />
+        </div>
       </div>
     );
   }
