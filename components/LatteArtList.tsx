@@ -77,7 +77,7 @@ export default function LatteArtList() {
                     src={photo.src}
                     alt={photo.alt}
                     width={900}
-                    height={1125}
+                    height={900}
                     sizes="(max-width: 768px) 88vw, 520px"
                     className="latte-card-photo"
                     priority={photoIndex === 0}
@@ -88,7 +88,7 @@ export default function LatteArtList() {
                   src={photo.src}
                   alt=""
                   width={900}
-                  height={1125}
+                  height={900}
                   sizes="(max-width: 768px) 88vw, 520px"
                   className="latte-card-photo"
                 />
