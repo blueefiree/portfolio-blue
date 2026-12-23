@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Penghargaan sebagai stacking cards: tiga sertifikat landscape menumpuk
+ * Penghargaan sebagai stacking cards: empat sertifikat landscape menumpuk
  * seperti lembar kertas di meja kafe. Tiap lembar sticky dengan offset
  * bertingkat, lembar berikutnya menutupinya saat scroll, yang tertutup
  * mengecil tipis dan meredup. Rail kiri sticky menunjukkan counter,
@@ -24,8 +24,8 @@ const CERTS = [
     desc: "Penghargaan tim dari SMKN 10 Semarang, bersama Putra Surya Pangestu dan Fanylia Asmara Yoga, pada ajang bertema Sustainable Development Goals for A Better Future di Semarang, 20 sampai 24 Februari 2023.",
     caption: "Certificate of Acknowledgement, KISEF 2023.",
     src: "/images/kisef-2023-silver-medal.jpg",
-    width: 1170,
-    height: 813,
+    width: 1600,
+    height: 1132,
     alt: "Sertifikat Silver Medal Karangturi International Science and Entrepreneurship Fair 2023 untuk Helmi Ismono, Putra Surya Pangestu, dan Fanylia Asmara Yoga dari SMKN 10 Semarang",
     aria: "Lihat sertifikat Silver Medal KISEF 2023 ukuran penuh",
   },
@@ -58,6 +58,21 @@ const CERTS = [
     height: 1130,
     alt: "Piagam magang kerja Helmi Ismono di Unit ICT Fakultas Kedokteran Unissula, 16 September sampai 16 November 2024",
     aria: "Lihat piagam magang FK Unissula ukuran penuh",
+  },
+  {
+    id: "sertif-stack",
+    index: "04",
+    title: "Semifinal STACK 2026",
+    publisher: "GDGoC ITB",
+    year: "2026",
+    accent: "STACK GDGoC ITB Hackathon 2026, bersama Team 23:59 Devs",
+    desc: "Sertifikat pencapaian untuk Helmi Ismono karena lolos ke semifinal bersama Team 23:59 Devs di STACK GDGoC ITB Hackathon 2026. Sertifikatnya bertanggal Bandung, 23 Desember 2026.",
+    caption: "Certificate of Achievement, STACK GDGoC ITB Hackathon 2026.",
+    src: "/images/stack-2026-semifinalist.jpg",
+    width: 1600,
+    height: 1131,
+    alt: "Certificate of Achievement STACK GDGoC ITB Hackathon 2026 untuk Helmi Ismono yang lolos ke semifinal bersama Team 23:59 Devs, Bandung 23 Desember 2026",
+    aria: "Lihat sertifikat semifinal STACK 2026 ukuran penuh",
   },
 ];
 
@@ -123,7 +138,7 @@ export default function CertStack() {
         <p className="cert-rail-label">Sertifikat asli</p>
         <p className="cert-counter tnum" aria-hidden="true">
           {current.index}
-          <span className="cert-counter-total"> / 03</span>
+          <span className="cert-counter-total"> / 04</span>
         </p>
         <p className="cert-rail-meta tnum">
           {current.publisher}{" "}
@@ -160,7 +175,7 @@ export default function CertStack() {
             style={
               {
                 "--i": i,
-                "--tilt": ["-0.6deg", "0.5deg", "-0.4deg"][i],
+                "--tilt": ["-0.6deg", "0.5deg", "-0.4deg", "0.6deg"][i],
                 zIndex: i + 1,
               } as React.CSSProperties
             }
