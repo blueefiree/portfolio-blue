@@ -84,29 +84,18 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .line-mask { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .line-inner { display: block; will-change: transform; }
 
-/* Patung hero berlatar hitam: tepi gambar dilebur ke --bg tema,
-   jadi tidak ada kotak hitam mentah di light maupun dark. */
-.hero-statue {
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 4%, #000 93%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 4%, #000 93%, transparent 100%);
-  mask-composite: intersect;
-}
-
-/* Tilt 3D foto hero mengikuti kursor, kembali mulus saat pergi. */
-.hero-tilt { perspective: 900px; }
-.hero-tilt-inner {
+/* Patung hero transparan di atas --bg tema, light maupun dark sama.
+   Hanya layer kepala yang menoleh mengikuti kursor, titik putar
+   di pangkal leher (38,3% x, 75,3% y dari crop 1320x1056). */
+.hero-statue-wrap { perspective: 900px; }
+.hero-head {
+  transform-origin: 38.3% 75.3%;
   transform-style: preserve-3d;
   transition: transform .55s var(--ease-out-strong);
   will-change: transform;
 }
-.hero-tilt img { transition: transform .55s var(--ease-out-strong); }
 @media (prefers-reduced-motion: reduce) {
-  .hero-tilt-inner, .hero-tilt img { transition: none; }
+  .hero-head { transition: none; }
 }
 
 .work-img { overflow: hidden; background: var(--paper); }
@@ -502,4 +491,67 @@ footer#kontak { position: relative; overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .proj-name, .proj-thumb { transition: none; }
   .proj-row-item:hover .proj-name, .proj-row-item:focus-within .proj-name { transform: none; }
+}
+
+/* Latte art interactive list: pola oversized, thumbnail meluncur
+   masuk dan judul bergeser saat hover/focus desktop. Foto utama
+   dan teks selalu terlihat, paritas scroll, keyboard, dan tap. */
+.latte-wrap { margin-top: 3.5rem; }
+.latte-open { display: grid; gap: 2.5rem; align-items: start; }
+@media (min-width: 900px) {
+  .latte-open { grid-template-columns: 380px 1fr; gap: 4rem; }
+  .latte-open-copy { padding-top: 1rem; }
+}
+.latte-poster a { display: block; border: 1px solid var(--soft-line); }
+.latte-caption { margin-top: 0.6rem; font-size: 12px; color: var(--muted); }
+.latte-lede { max-width: 560px; font-size: clamp(1.35rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+.latte-open-note { margin-top: 1.25rem; max-width: 480px; font-size: 16px; line-height: 1.7; color: var(--muted); }
+.latte-count {
+  margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--soft-line);
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.14em; color: var(--accent);
+}
+.latte-list { list-style: none; margin-top: 4rem; }
+.latte-row { border-top: 3px solid var(--line); padding: 2.5rem 0 3rem; }
+.latte-row:last-child { border-bottom: 1px solid var(--soft-line); }
+.latte-head { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.latte-index {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 13px; font-weight: 600; color: var(--wada);
+}
+.latte-name {
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  transition: transform .45s var(--ease-out-strong);
+}
+.latte-thumb {
+  display: none; width: 168px; height: 112px; flex: none; overflow: hidden;
+  border: 1px solid var(--soft-line); background: var(--paper);
+  clip-path: inset(0 100% 0 0); transform: translateX(-14px);
+  transition: clip-path .5s var(--ease-out-strong), transform .5s var(--ease-out-strong);
+}
+.latte-meta { margin-left: auto; max-width: 260px; text-align: right; font-size: 13.5px; font-weight: 700; color: var(--accent); }
+@media (min-width: 1024px) {
+  .latte-thumb { display: block; }
+  .latte-row:hover .latte-name,
+  .latte-row:focus-within .latte-name { transform: translateX(10px); }
+  .latte-row:hover .latte-thumb,
+  .latte-row:focus-within .latte-thumb { clip-path: inset(0 0 0 0); transform: translateX(0); }
+}
+.latte-figure { max-width: 560px; }
+.latte-row-1 .latte-figure { margin-left: auto; }
+.latte-row-2 .latte-figure { margin-left: 12%; }
+.latte-photo-link { display: block; border: 1px solid var(--soft-line); }
+.latte-photo {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 3;
+  object-fit: cover; object-position: 50% 42%;
+}
+@media (max-width: 640px) {
+  .latte-meta { margin-left: 0; text-align: left; width: 100%; }
+  .latte-row-2 .latte-figure { margin-left: 0; }
+  .latte-figure { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .latte-name, .latte-thumb { transition: none; }
+  .latte-row:hover .latte-name,
+  .latte-row:focus-within .latte-name { transform: none; }
 }

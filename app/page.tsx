@@ -2,6 +2,7 @@ import ClockToggle from "@/components/ClockToggle";
 import ReactivePortrait from "@/components/ReactivePortrait";
 import LatteArt from "@/components/LatteArt";
 import ProjectList from "@/components/ProjectList";
+import LatteArtList from "@/components/LatteArtList";
 import CertStack from "@/components/CertStack";
 import Staircase from "@/components/Staircase";
 import { contactLinks } from "@/data/site";
@@ -86,6 +87,19 @@ export default function Home() {
         </div>
 
         <ProjectList />
+      </section>
+
+      {/* Latte art */}
+      <section id="latte-art" className={`${wrap} pt-24 sm:pt-32`}>
+        <div className="flex flex-wrap items-baseline justify-between gap-3 border-t-[3px] border-line pt-5">
+          <h2 className="sec-title display text-5xl sm:text-7xl">Latte art</h2>
+          <p className="max-w-[300px] text-sm leading-relaxed text-muted">
+            Sepuluh tuangan asliku sebagai barista part time.
+            Klik fotonya kalau mau lihat ukuran penuh.
+          </p>
+        </div>
+
+        <LatteArtList />
       </section>
 
       {/* Penghargaan dan sertifikat */}
