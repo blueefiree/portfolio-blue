@@ -76,8 +76,8 @@ export default function ReactivePortrait() {
   }
   if (site.photo) {
     return (
-      <div ref={ref} className="relative aspect-[3/4] overflow-hidden" style={{ background: "var(--photo-bg)" }}>
-        <Image src={site.photo} alt="Helmi Ismono" fill sizes="(max-width: 768px) 70vw, 320px" className="object-cover" priority />
+      <div ref={ref} className="relative aspect-[3/4] overflow-hidden" style={{ background: "var(--bg)" }}>
+        <Image src={site.photo} alt="Helmi Ismono sebagai patung marmer gelap retak gaya mitologi Yunani, mata tertutup kain dan karangan laurel emas" fill sizes="(max-width: 768px) 70vw, 320px" className="hero-statue object-cover" style={{ objectPosition: "50% 50%" }} priority />
       </div>
     );
   }
