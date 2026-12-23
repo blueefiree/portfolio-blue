@@ -493,65 +493,86 @@ footer#kontak { position: relative; overflow: hidden; }
   .proj-row-item:hover .proj-name, .proj-row-item:focus-within .proj-name { transform: none; }
 }
 
-/* Latte art interactive list: pola oversized, thumbnail meluncur
-   masuk dan judul bergeser saat hover/focus desktop. Foto utama
-   dan teks selalu terlihat, paritas scroll, keyboard, dan tap. */
+/* Latte art shuffle stack: tumpukan kartu foto saja, tanpa nama
+   pola dan tanpa nomor. Tombol Acak mengocok urutan, kartu depan
+   besar, kartu belakang miring tipis berlapis. */
 .latte-wrap { margin-top: 3.5rem; }
-.latte-open { display: grid; gap: 2.5rem; align-items: start; }
-@media (min-width: 900px) {
-  .latte-open { grid-template-columns: 380px 1fr; gap: 4rem; }
-  .latte-open-copy { padding-top: 1rem; }
+.latte-stack {
+  position: relative;
+  width: min(520px, 88vw);
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
 }
-.latte-poster a { display: block; border: 1px solid var(--soft-line); }
-.latte-caption { margin-top: 0.6rem; font-size: 12px; color: var(--muted); }
-.latte-lede { max-width: 560px; font-size: clamp(1.35rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
-.latte-open-note { margin-top: 1.25rem; max-width: 480px; font-size: 16px; line-height: 1.7; color: var(--muted); }
-.latte-count {
-  margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--soft-line);
-  font-family: var(--font-plex-mono), ui-monospace, monospace;
-  font-size: 12.5px; font-weight: 600; letter-spacing: 0.14em; color: var(--accent);
+.latte-card {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--soft-line);
+  background: var(--paper);
+  padding: 10px;
+  box-shadow: 0 18px 40px rgb(37 22 14 / 0.18);
+  transition: transform .65s var(--ease-out-strong), opacity .65s var(--ease-out-strong);
+  will-change: transform;
 }
-.latte-list { list-style: none; margin-top: 4rem; }
-.latte-row { border-top: 3px solid var(--line); padding: 2.5rem 0 3rem; }
-.latte-row:last-child { border-bottom: 1px solid var(--soft-line); }
-.latte-head { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 2rem; }
-.latte-index {
-  font-family: var(--font-plex-mono), ui-monospace, monospace;
-  font-size: 13px; font-weight: 600; color: var(--wada);
+.latte-card[data-pos="0"] { transform: rotate(-1deg); opacity: 1; }
+.latte-card[data-pos="1"] { transform: rotate(2.6deg) translate(14px, 8px) scale(.985); opacity: 1; }
+.latte-card[data-pos="2"] { transform: rotate(-3.4deg) translate(-16px, 14px) scale(.97); opacity: .96; }
+.latte-card[data-pos="3"] { transform: rotate(4.6deg) translate(22px, 22px) scale(.955); opacity: .9; }
+.latte-card[data-pos="4"] { transform: rotate(-5.4deg) translate(-24px, 28px) scale(.94); opacity: .82; }
+.latte-card-link { display: block; height: 100%; }
+.latte-card-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
 }
-.latte-name {
-  font-size: clamp(2.6rem, 7vw, 5.5rem);
-  transition: transform .45s var(--ease-out-strong);
+.latte-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 3rem;
 }
-.latte-thumb {
-  display: none; width: 168px; height: 112px; flex: none; overflow: hidden;
-  border: 1px solid var(--soft-line); background: var(--paper);
-  clip-path: inset(0 100% 0 0); transform: translateX(-14px);
-  transition: clip-path .5s var(--ease-out-strong), transform .5s var(--ease-out-strong);
+.latte-btn {
+  min-width: 52px;
+  min-height: 48px;
+  padding: 0 1.1rem;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .18s var(--ease-out-strong), background .18s var(--ease-out-strong), color .18s var(--ease-out-strong);
 }
-.latte-meta { margin-left: auto; max-width: 260px; text-align: right; font-size: 13.5px; font-weight: 700; color: var(--accent); }
-@media (min-width: 1024px) {
-  .latte-thumb { display: block; }
-  .latte-row:hover .latte-name,
-  .latte-row:focus-within .latte-name { transform: translateX(10px); }
-  .latte-row:hover .latte-thumb,
-  .latte-row:focus-within .latte-thumb { clip-path: inset(0 0 0 0); transform: translateX(0); }
+.latte-btn:hover, .latte-btn:focus-visible { background: var(--line); color: var(--bg); }
+.latte-btn:active { transform: scale(.96); }
+.latte-btn-shuffle { letter-spacing: 0.08em; }
+.latte-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1.4rem;
 }
-.latte-figure { max-width: 560px; }
-.latte-row-1 .latte-figure { margin-left: auto; }
-.latte-row-2 .latte-figure { margin-left: 12%; }
-.latte-photo-link { display: block; border: 1px solid var(--soft-line); }
-.latte-photo {
-  display: block; width: 100%; height: auto; aspect-ratio: 4 / 3;
-  object-fit: cover; object-position: 50% 42%;
+.latte-dot {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
 }
-@media (max-width: 640px) {
-  .latte-meta { margin-left: 0; text-align: left; width: 100%; }
-  .latte-row-2 .latte-figure { margin-left: 0; }
-  .latte-figure { max-width: none; }
+.latte-dot::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 999px;
+  background: var(--soft-line);
+  transition: background .25s var(--ease-out-strong), transform .25s var(--ease-out-strong);
 }
+.latte-dot[data-active="true"]::after { background: var(--accent); transform: scale(1.35); }
+.latte-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
-  .latte-name, .latte-thumb { transition: none; }
-  .latte-row:hover .latte-name,
-  .latte-row:focus-within .latte-name { transform: none; }
+  .latte-card, .latte-btn, .latte-dot::after { transition: none; }
 }
