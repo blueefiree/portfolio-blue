@@ -7,8 +7,8 @@ export const site = {
   name: "Helmi Ismono",
   nickname: "Blue",
   location: "Semarang, Central Java, Indonesia",
-  // Ganti dengan "/images/blue.jpg" setelah foto asli ditaruh di public/images.
-  photo: null as string | null,
+  // Patung marmer gelap gaya mitologi Yunani pilihan final Blue, 23 Des 2026.
+  photo: "/images/blue-greek-statue.webp" as string | null,
   links: {
     github: "https://github.com/blueefiree" as string | null,
     email: null as string | null, // contoh: "mailto:nama@contoh.com"
