@@ -27,7 +27,7 @@ export default function Home() {
 
       {/* Hero */}
       <section id="atas" className={`${wrap} pt-8 sm:pt-14`}>
-        <div className="grid items-start gap-10 md:grid-cols-[1fr_300px] lg:grid-cols-[1fr_340px] lg:gap-16">
+        <div className="grid items-start gap-10 md:grid-cols-[1fr_340px] lg:grid-cols-[1fr_400px] lg:gap-14">
           <div className="@container">
             <p className="hero-name mb-5 text-[17px] font-extrabold tracking-tight sm:text-lg">
               Helmi Ismono, dipanggil Blue.
@@ -54,9 +54,9 @@ export default function Home() {
               </p>
             </div>
           </div>
-          <div className="hero-photo w-full max-w-[340px]">
+          <div className="hero-photo w-full max-w-[420px] md:mt-10">
             <ReactivePortrait />
-            <p className="mt-2.5 text-xs text-muted">Patung marmer gaya mitologi Yunani. Semarang, Central Java, Indonesia.</p>
+            <p className="mt-2.5 text-xs text-muted">Semarang, Central Java, Indonesia.</p>
           </div>
         </div>
       </section>
