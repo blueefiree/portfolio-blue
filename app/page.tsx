@@ -38,12 +38,10 @@ export default function Home() {
               <span className="line-mask"><span className="line-inner text-accent">QA DI TIM.</span></span>
             </h1>
             <p className="hero-rest mt-8 max-w-[560px] text-[17px] leading-[1.65] sm:text-lg">
-              Aku developer di Semarang, Central Java, Indonesia. Aku
-              memimpin 23:59 Devs, tim di balik web lomba 00:01, dan bekerja part
-              time sebagai barista. Di
-              proyek web, pekerjaanku paling sering soal arah produk, QA dan
-              QC, serta demo. Aku menulis temuan dengan buktinya dan bilang
-              terus terang bagian mana yang belum beres.
+              Aku mahasiswa Teknik Informatika di UNNES, Semarang, Central
+              Java, Indonesia. Di luar kuliah, aku bekerja part time sebagai
+              barista, dan di proyek web aku juga bisa berperan sebagai
+              fullstack developer.
             </p>
             <p className="hero-rest mt-6 flex flex-wrap gap-x-7 gap-y-2 text-sm font-bold">
               <a className="cta-main nav-link inline-flex min-h-11 items-center text-accent underline decoration-2 underline-offset-4" href="#karya">Lihat karyaku</a>
@@ -58,7 +56,7 @@ export default function Home() {
           </div>
           <div className="hero-photo w-full max-w-[340px]">
             <ReactivePortrait />
-            <p className="mt-2.5 text-xs text-muted">Semarang, Central Java, Indonesia.</p>
+            <p className="mt-2.5 text-xs text-muted">Patung marmer gaya mitologi Yunani. Semarang, Central Java, Indonesia.</p>
           </div>
         </div>
       </section>
