@@ -14,7 +14,7 @@ import { useEffect, useRef, useState } from "react";
  * berganti seketika seperti sebelumnya, tanpa titik tinta.
  */
 
-const WIPE_MS = 650;
+const WIPE_MS = 1150;
 const DOT_COUNT = 28;
 // Percikan tinta lokal saja: lahir dan memudar dalam radius ini
 // dari titik klik/tengah tombol, tidak mengikuti gelombang wipe
@@ -40,16 +40,19 @@ type InkDot = {
  */
 function waterSpreadKeyframes(x: number, y: number, cover: number) {
   const POINTS = 72;
-  const FRAMES = 10;
+  const FRAMES = 16;
   const p1 = Math.random() * Math.PI * 2;
   const p2 = Math.random() * Math.PI * 2;
   const p3 = Math.random() * Math.PI * 2;
   const frames: Keyframe[] = [];
   for (let f = 0; f < FRAMES; f++) {
     const t = f / (FRAMES - 1);
-    // Ease-out kuat dihitung manual karena keyframe banyak:
-    // mulai tegas, melambat di akhir seperti air kehilangan tenaga.
-    const eased = 1 - Math.pow(1 - t, 3.2);
+    // Ease-out lembut dihitung manual karena keyframe banyak:
+    // berangkat halus, mengalir, lalu melambat panjang di akhir
+    // seperti air kehilangan tenaga. Eksponen lebih landai dari
+    // sebelumnya supaya penyebaran 1150ms terasa rata dan smooth,
+    // bukan meloncat di awal lalu merayap.
+    const eased = 1 - Math.pow(1 - t, 2.4);
     const base = Math.max(2, cover * 1.18 * eased);
     // Lekukan paling liar di tengah perjalanan, mereda di akhir
     // supaya penutupan viewport bersih tanpa sisa tepi.
@@ -119,8 +122,8 @@ function spawnInkDots(x: number, y: number, dark: boolean) {
     // bergeser keluar sedikit, lalu memudar di tempat yang sama.
     // Drift dibatasi supaya titik terjauh pun tetap di dalam
     // radius percikan lokal.
-    const delay = Math.random() * 160;
-    const duration = Math.min(360 + Math.random() * 180, WIPE_MS + 80 - delay);
+    const delay = Math.random() * 280;
+    const duration = Math.min(620 + Math.random() * 300, WIPE_MS + 80 - delay);
     const drift = Math.min(6 + Math.random() * 10, INK_RADIUS - dist);
 
     dots.push({
@@ -227,11 +230,12 @@ export default function ClockToggle() {
     timers.current = [];
     if (calm) { setShown(steps[1]); apply(); return; }
     // Wipe mulai seketika saat ditekan, persis video referensi:
-    // tema baru menyebar dari toggle seperti tinta. Jam lewat
-    // 00:00 di awal wipe lalu tiba di tujuan di tengah wipe.
+    // tema baru menyebar dari toggle seperti tinta, perlahan
+    // 1150ms. Jam lewat 00:00 di awal wipe lalu tiba di tujuan
+    // menjelang akhir wipe.
     setShown(steps[0]);
     applyWithWipe();
-    timers.current.push(setTimeout(() => setShown(steps[1]), 300));
+    timers.current.push(setTimeout(() => setShown(steps[1]), 850));
   }
 
   return (
